@@ -1,0 +1,994 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions
+        xmlns:soapenc1="http://schemas.xmlsoap.org/soap/encoding/"
+        xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+        xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+        xmlns:tns="http://eh.actimize.com"
+        xmlns:soap12="http://www.w3.org/2003/05/soap-envelope"
+        xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/"
+        xmlns:soap11="http://schemas.xmlsoap.org/soap/envelope/"
+        xmlns:soapenc12="http://www.w3.org/2003/05/soap-encoding"
+        targetNamespace="http://eh.actimize.com">
+
+    <wsdl:types>
+        <xsd:schema attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://eh.actimize.com">
+
+
+            <xsd:complexType name="TF_WS_evaluateGeneric_V2_Generic_Type">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="accountReference" nillable="true" type="tns:IFMAccountReferenceType_V4"/>
+                    <xsd:element minOccurs="0" name="addressData" nillable="true" type="tns:IFMAddressType_V2"/>
+                    <xsd:element minOccurs="0" name="amount" nillable="true" type="tns:IFMAmountType_V3"/>
+                    <xsd:element minOccurs="0" name="baseTransaction" nillable="true" type="tns:IFMBaseTransactionType_V3"/>
+                    <xsd:element minOccurs="0" name="bulkPaymentMetadata" nillable="true" type="tns:IFMBulkPaymentMetadataType_V1"/>
+                    <xsd:element minOccurs="0" name="calculatedOnlineDeviceIdentifiers" nillable="true" type="tns:IFMCalculatedOnlineDeviceIdentifiersType_V1"/>
+                    <xsd:element minOccurs="0" name="cardDevice" nillable="true" type="tns:IFMCardDeviceType_V1"/>
+                    <xsd:element minOccurs="0" name="cardReference" nillable="true" type="tns:IFMCardReferenceType_V1"/>
+                    <xsd:element minOccurs="0" name="cardTransaction" nillable="true" type="tns:IFMCardTransactionType_V1"/>
+                    <xsd:element minOccurs="0" name="customData" nillable="true" type="tns:IFMCustomDataType_V2"/>
+                    <xsd:element minOccurs="0" name="enrollmentTransaction" nillable="true" type="tns:IFMEnrollmentTransactionType_V1"/>
+                    <xsd:element minOccurs="0" name="externalBranchReference" nillable="true" type="tns:IFMBranchReferenceType_V3"/>
+                    <xsd:element minOccurs="0" name="externalSystemScoreData" nillable="true" type="tns:IFMExternalSystemScoreData_V3"/>
+                    <xsd:element minOccurs="0" name="holdingBranchReference" nillable="true" type="tns:IFMBranchReferenceType_V3"/>
+                    <xsd:element minOccurs="0" name="identification" nillable="true" type="tns:IFMIdentificationType_V1"/>
+                    <xsd:element minOccurs="0" name="managedPayee" nillable="true" type="tns:IFMManagedPayeeType_V1"/>
+                    <xsd:element minOccurs="0" name="merchantTransaction" nillable="true" type="tns:IFMMerchantTransactionType_V1"/>
+                    <xsd:element minOccurs="0" name="onlineSession" nillable="true" type="tns:IFMOnlineSessionType_V4"/>
+                    <xsd:element minOccurs="0" name="partyRelationReference" nillable="true" type="tns:IFMPartyRelationReferenceType_V1"/>
+                    <xsd:element minOccurs="0" name="partyReference" nillable="true" type="tns:IFMPartyReferenceType_V4"/>
+                    <xsd:element minOccurs="0" name="rejectData" nillable="true" type="tns:IFMRejectDataType_V2"/>
+                    <xsd:element minOccurs="0" name="remittanceInformation" nillable="true" type="tns:IFMRemittanceInformationType_V2"/>
+                    <xsd:element minOccurs="0" name="requestForInformation" nillable="true" type="tns:IFMRequestForInformationType_V1"/>
+                    <xsd:element minOccurs="0" name="servicesTransaction" nillable="true" type="tns:IFMServicesTransactionType_V1"/>
+                    <xsd:element minOccurs="0" name="trxPartyData" nillable="true" type="tns:IFMTrxPartyDataType_V3"/>
+                    <xsd:element minOccurs="0" name="userDefined" nillable="true" type="tns:IFMUserDefinedComplexTypes_V1"/>
+                    <xsd:element minOccurs="0" name="userReference" nillable="true" type="tns:IFMUserReferenceType_V1"/>
+                    <xsd:element minOccurs="0" name="versionData" nillable="true" type="tns:IFMVersionDataType_V1"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMUserReferenceType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="addressData" nillable="true" type="tns:IFMAddressType_V2"/>
+                    <xsd:element minOccurs="0" name="birthDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="contactReference" nillable="true" type="tns:IFMContactReferenceType_V1"/>
+                    <xsd:element minOccurs="0" name="name" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="onlineServiceJoinDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="referenceUpdateDates" nillable="true" type="tns:IFMReferenceUpdateDatesType_V1"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMAddressType_V2">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="POBox" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="addressLine1" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="addressLine2" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="addressLine3" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="city" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="country" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="zipPostcode" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMReferenceUpdateDatesType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="addressUpdateDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="emailUpdateDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="mobilePhoneUpdateDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="phone1UpdateDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="phone2UpdateDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="phone3UpdateDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="pinUpdateDate" nillable="true" type="xsd:dateTime"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMContactReferenceType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="email1" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="email2" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="email3" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="mobilePhone" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="phone1" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="phone2" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="phone3" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMRequestAndResponseDataType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="RFPRejectReasonCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="correctedEndToEndIdentification" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="endToEndIdentification" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="monetaryTransactionId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="payByDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="paymentNetworkMessageType" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="paymentRequestId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="refundRequested" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="refundedMonetaryTransactionDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="refundedMonetaryTransactionId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="relatedMessageCreationDateTime" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="relatedMessageId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="requestForInformationId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="requestForInformationReasonCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="responseInformationNotAvailableInd" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="responseToRequestCd" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMPhoneSessionType_V2">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="authenticationChannel" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="authenticationMethod" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="callSegmentCnt" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="callSegmentId" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="callSegmentStartTime" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="callSegmentEndTime" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="deviceSourceNumber" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="duration" nillable="true" type="xsd:decimal"/>
+                    <xsd:element minOccurs="0" name="isInitiatedByCustomer" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="sessionDateTime" nillable="true" type="xsd:dateTime"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMBaseTransactionType_V3">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="interbankSettlementDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="transactionKey" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="transactionOriginationSystemCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="transactionType" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMPOSTransactionType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="avsResponseCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="cardPresenceInd" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="cardholderPresenceIndicatorCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="cashbackAmountAsEntered" nillable="true" type="xsd:decimal"/>
+                    <xsd:element minOccurs="0" name="cashbackAmountNormalizedCurrency" nillable="true" type="xsd:decimal"/>
+                    <xsd:element minOccurs="0" name="cashbackInd" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="contactlessInd" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="electronicCommerceFlag" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="secure3DResponseCd" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMP2PPayeeType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="alias" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="aliasStatus" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="aliasType" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMEnrollmentTransactionType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="authenticationMethod1" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="authenticationMethod1Detail1" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="authenticationMethod1Detail2" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="authenticationMethod1Detail3" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="authenticationMethod2" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="authenticationMethod2Detail1" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="authenticationMethod2Detail2" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="authenticationMethod2Detail3" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="contactDetails" nillable="true" type="tns:IFMContactDetailsType_V1"/>
+                    <xsd:element minOccurs="0" name="identification1" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="identification1Detail1" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="identification1Detail2" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="identification1Detail3" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="identification2" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="identification2Detail1" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="identification2Detail2" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="identification2Detail3" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="serviceDate" nillable="true" type="xsd:dateTime"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMContactDetailsType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="addressData1" nillable="true" type="tns:IFMAddressType_V2"/>
+                    <xsd:element minOccurs="0" name="addressData2" nillable="true" type="tns:IFMAddressType_V2"/>
+                    <xsd:element minOccurs="0" name="addressData3" nillable="true" type="tns:IFMAddressType_V2"/>
+                    <xsd:element minOccurs="0" name="email1" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="email2" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="email3" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="phone1" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="phone2" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="phone3" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMBranchReferenceType_V3">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="addressData" nillable="true" type="tns:IFMAddressType_V2"/>
+                    <xsd:element minOccurs="0" name="name" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="routingNumber" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="routingType" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMTxMICRDataType_V2">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="accountNumber" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="accountNumberCheckDigit" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="instrumentAmount" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="instrumentNumber" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="micrAuxiliaryOnUs" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="micrExternalProcessingCode" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="routingNumber" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="routingNumberCheckDigit" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMOnlineDeviceIdentifiersType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="firstSeen" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="idConfidence" nillable="true" type="xsd:decimal"/>
+                    <xsd:element minOccurs="0" name="lastEvent" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="lookupCount" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="onlineDeviceId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="reportCount" nillable="true" type="xsd:int"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMTrxCashletterMetadataType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="cashletterBankOfFirstDepositItemSequenceNumber" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="cashletterBundleID" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="cashletterCreationDateTime" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="cashletterECEInstitutionItemSequenceNumber" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="cashletterECEInstitutionRoutingNumber" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="cashletterID" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="cashletterMicroCreator" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="cashletterMicroIndicatorCode" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="cashletterMicroValidationIndicatorCode" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMManagedPayeeType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="businessCategory" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="isManaged" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="referenceNumber" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMMonetaryTransactionBType_V5">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="addendaRecordCount" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="fundsDirectionCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="instrumentDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="instrumentNumber" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="instrumentTypeCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="isRedeposit" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="isTruncated" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="isTxnOnUs" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="memo" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="oppAccountKey" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="oppPartyKey" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="payeeAccountKey" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="payeeAliasKey" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="payeeDataAccountNumber" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="payeePartyKey" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="transactionId" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMBaseTransactionBType_V2">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="accountKey" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="overrideTypeCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="secondaryTransactionType" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="thirdPartyProviderCustomerName" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMTransferTransactionType_V4">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="clearingSystemReference" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="createdFromTemplateInd" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="emailNotificationInd" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="executionDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="isAddEditPayee" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="isAddEditPayor" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="isEbill" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="isLastTransactionInBatch" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="isStandingOrder" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="numberOfApprovalsRequired" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="originatorIdentifierForPayee" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="originatorIdentifierForPayor" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="payeeCreateUpdateDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="paymentSpeedCd" nillable="true" type="xsd:int"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMDepositMetadata_V2">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="creditItemCount" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="netNormalizedAmount" nillable="true" type="xsd:decimal"/>
+                    <xsd:element minOccurs="0" name="totalCreditsCashNormalizedAmount" nillable="true" type="xsd:decimal"/>
+                    <xsd:element minOccurs="0" name="totalCreditItemNormalizedAmount" nillable="true" type="xsd:decimal"/>
+                    <xsd:element minOccurs="0" name="totalDebitCashNormalizedAmount" nillable="true" type="xsd:decimal"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMBaseTransactionAType_V5">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="actimizeInputFileName" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="actionInitiatorCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="branchKey" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="cardKey" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="channel" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="dataSetId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="employeeKey" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="executingTerminalId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="executingUserId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="isOpenBankingGatewayTransaction" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="messageCreationDateTime" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="partyKey" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="productBrand" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="resendDueToFailureInd" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="sessionKey" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="sourceCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="tenantId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="transactionDateTime" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="transactionNormalizedDateTime" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="transactionReference" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="transactionSendingSystemCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="transferApprovingUserId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="userId" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMTrxEmployeeDataType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="POBox" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="addressLine1" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="addressLine2" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="addressLine3" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="branchKey" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="city" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="classificationCode" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="classificationName" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="countryCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="departmentCode" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="departmentName" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="email" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="firstName" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="hireDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="lastName" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="maidenName" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="managerId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="middleName" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="mobilePhone" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="name" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="partyKey" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="phone1" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="phone2" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="phone3" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="positionStartDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="secondaryManagerId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="state" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="statusCode" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="statusDescription" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="title" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="userName" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="zipPostCode" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMCustomDataType_V2">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="cb1" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="cb10" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="cb11" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="cb12" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="cb13" nillable="true" type="xsd:boolean"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMDataStreamsDataType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="stream1" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="stream2" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="stream3" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="stream4" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="stream5" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="stream6" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="stream7" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="stream8" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="stream9" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMCardTransactionType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="applicationInterchangeProfile" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="applicationTransactionCounter" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="applicationVersionNumber" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="authenticationMethodUsed" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="authorizationDecisionCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="authorizationResponseCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="cardholderVerificationMethodList" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="cvmCd" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="cvmConditionCd" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="cvmResultsCd" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="feeAmountInOriginalCurrency" nillable="true" type="xsd:decimal"/>
+                    <xsd:element minOccurs="0" name="feeAmtInNormalizedCurrency" nillable="true" type="xsd:decimal"/>
+                    <xsd:element minOccurs="0" name="isContactlessCardContactedTransaction" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="isSingleUsePANTransaction" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="memberId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="messagePurpose" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="messageType" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="pinUpdateDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="processingIndicatorCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="recurringPaymentIndicator" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="recurringTransactionResults" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="terminalVerificationResults" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="track1Name" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="track2EquivalentData" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="track1_2_Indicator" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="transactionSequenceCounter" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="transactionIdEMVTransactionCd" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="unstructuredEMVData" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="verificationCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="verificationPresence" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="verificationTypeCd" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMWirePayeeType_V2">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="bankToBankInfo" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="creditBankInfo" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="intermediaryBankRoutingNumber" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="intermediaryBankRoutingTypeCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="originatorToBeneficiaryInfo" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="wirePayeeAddress" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMP2PPayorType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="alias" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="aliasType" nillable="true" type="xsd:int"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMRejectDataType_V2">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="dataCompletenessLevel" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="rejectedNarrative" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="rejectedDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="rejectedTransactionInd" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="rejectedTypeCd" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMTrxReturnDataType_V2">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="endorsementDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="isReturnDepositEligible" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="originalTrxId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="returnCount" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="returnReasonStandardCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="returnReasonCode" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="returnReasonRemarks" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMIdentificationType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="method1" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="method1Detail" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMVersionDataType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="transactionActionCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="transactionStatusCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="transactionVersionDescription" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMAmountType_V3">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="RFPAmountAsEntered" nillable="true" type="xsd:decimal"/>
+                    <xsd:element minOccurs="0" name="RFPAmountCurrencyCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="RFPAmountNormalizedCurrency" nillable="true" type="xsd:decimal"/>
+                    <xsd:element minOccurs="0" name="accountAmount" nillable="true" type="xsd:decimal"/>
+                    <xsd:element minOccurs="0" name="normalizedAmount" nillable="true" type="xsd:decimal"/>
+                    <xsd:element minOccurs="0" name="oppAccountAmount" nillable="true" type="xsd:decimal"/>
+                    <xsd:element minOccurs="0" name="originalAmount" nillable="true" type="xsd:decimal"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMCardDeviceType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="acquiringInstitutionId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="addressData" nillable="true" type="tns:IFMAddressType_V2"/>
+                    <xsd:element minOccurs="0" name="branch" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="cardAcceptorId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="isTerminalCardCaptureCapable" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="merchantCategoryCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="nameLocation" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="networkId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="onUsInd" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="ownerName" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="panEntryCapability" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="panEntryModeCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="posTerminalAttendanceCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="posTerminalIndicatorCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="terminalCapabilities" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="terminalId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="terminalTypeCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="transactionCategoryCd" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMAuthenticationType_V3">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="authenticationMatchInd" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="authenticationCode" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="authenticationReturnCodeDescription" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="fraudsterDescription" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMCardReferenceType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="activationDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="atmLimit" nillable="true" type="xsd:decimal"/>
+                    <xsd:element minOccurs="0" name="authenticationCapability" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="bin" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="changeDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="expirationDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="iccInd" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="isContactChipCard" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="isContactlessChipCard" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="isContactlessMagSimulationCard" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="isEMVCDACard" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="isEMVCard" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="isMagStripeCard" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="issuedDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="panCountryCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="panForDisplay" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="posLimit" nillable="true" type="xsd:decimal"/>
+                    <xsd:element minOccurs="0" name="status" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="type" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMWebDeviceType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="adaptorResponseCode" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="browserAcceptLanguage" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="cookiesEnabled" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="dataCollectionResponseCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="deviceId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="flashDetected" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="flashEnabled" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="javaScriptEnabled" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="javaScriptFonts" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="javascriptPlugins" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="javascriptOperatingSystem" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMOpenBankingAndTPPDataType_V2">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="apiID" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="apiInvocationPurpose" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="apiVersion" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="invokingSystemName" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="thirdPartyProviderAppID" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="thirdPartyProviderAppVersion" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="thirdPartyProviderEntitlementToken" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="thirdPartyProviderRoutingNumber" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="thirdPartyProviderFIROutingType" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="thirdPartyProviderID" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="thirdPartyProviderName" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMRemittanceInformationType_V2">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="adviceDeliveryAddress" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="adviceDeliveryMethod" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="adviceId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="remittanceInfo1" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="remittanceInfo2" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="remittanceInfo3" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="remittanceInfo4" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="remittanceInfo5" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMTrxAccountDataType_V2">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="accountName" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="accountNumber" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="accountType" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="availableBalance" nillable="true" type="xsd:decimal"/>
+                    <xsd:element minOccurs="0" name="branchCountryCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="currencyCd" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMCalculatedOnlineDeviceIdentifiersType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="firstSeen" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="idConfidence" nillable="true" type="xsd:decimal"/>
+                    <xsd:element minOccurs="0" name="lastEvent" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="onlineDeviceId" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMOnlineSessionType_V4">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="headerUserAgent" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="httpHeader" nillable="true" type="tns:IFMHTTPHeaderType_V1"/>
+                    <xsd:element minOccurs="0" name="ipAddress" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="loginName" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="secondFactorAuthInd" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="startDateTime" nillable="true" type="xsd:dateTime"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMHTTPHeaderType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="httpHeaderFields" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMP2PProcessorEnrichmentType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="batchFileId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="partyId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="payeeAccountId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="responseCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="responseReasonCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="trxId" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="IFMEmployeeReferenceType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="positionCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="typeCd" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMRequestForInformationType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="incorrectInformationCode1" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="incorrectInformationCode10" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="incorrectInformationCode2" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="incorrectInformationCode3" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="incorrectInformationCode4" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="incorrectInformationCode5" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="incorrectInformationCode6" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="incorrectInformationCode7" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="incorrectInformationCode8" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="incorrectInformationCode9" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="incorrectInformationNarrative1" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="incorrectInformationNarrative10" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="incorrectInformationNarrative2" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="incorrectInformationNarrative3" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="incorrectInformationNarrative4" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="incorrectInformationNarrative5" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="incorrectInformationNarrative6" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="incorrectInformationNarrative7" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="incorrectInformationNarrative8" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="incorrectInformationNarrative9" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="missingInformationCode1" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="missingInformationCode2" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="missingInformationCode3" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="missingInformationCode4" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="missingInformationCode5" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="missingInformationCode6" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="missingInformationNarrative1" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="missingInformationNarrative2" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMServicesTransactionType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="entityTypeCd" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="isRelationTypePrimary" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="reasonCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="relationTypeCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="transactionTypeCd" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMMerchantTransactionType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="amexRefNumber" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="bin" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="cardIssuerReferenceData" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="ecommerceSecurityCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="electronicTerminalType" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="paymentTypeIndicator" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="productTypeCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="referenceData" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMMonetaryTransactionAType_V3">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="batchId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="isOriginated" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="logicalFileSequenceId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="logicalInputFileCreationDateTime" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="logicalInputFileCreationNormalizedDateTime" nillable="true" type="xsd:dateTime"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMBulkPaymentMetadataType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="creditEntryCount" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="debitEntryCount" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="entriesDetailCount" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="entryAndAddendaCount" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="hashTotal" nillable="true" type="xsd:decimal"/>
+                    <xsd:element minOccurs="0" name="totalCreditEntryDollarAmount" nillable="true" type="xsd:decimal"/>
+                    <xsd:element minOccurs="0" name="totalDebitEntryDollarAmount" nillable="true" type="xsd:decimal"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMExternalSystemScoreData_V3">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="externalSystem1ReasonCode" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="externalSystem1Score" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="externalSystem2ReasonCode" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="externalSystem2Score" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="externalSystem3ReasonCode" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="externalSystem3Score" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="externalSystemCheckSignatureVerificationScore" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="externalSystemCheckVerificationScore" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="isLowExternalSystem1ScoreMostRisky" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="isLowExternalSystem2ScoreMostRisky" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="isLowExternalSystem3ScoreMostRisky" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="partyOnBoardingScore" nillable="true" type="xsd:decimal"/>
+                    <xsd:element minOccurs="0" name="partyOnBoardingThresholdScore" nillable="true" type="xsd:decimal"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMTrxServicesChangeTransactionType_V2">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="defaultUDMUUpdateInd" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="entityStaticDataId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="newValue" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="oldValue" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMUserDefinedComplexTypes_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="dataOfUserDefinedType" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMPaymentSystemInformationType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="identifier" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="routingNumber" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="routingType" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="IFMMobileDeviceType_V2">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="androidId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="appVersion" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="appleIdentifierForVendor" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="cellId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="cellTowerCode" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="connectionTypeCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="deviceId" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="deviceModel" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="deviceName" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="gpsCoordinates" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="imei" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="imsi" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="installedAppList" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="isRootedJailBroken" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="ituMobileCountryCode" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="ituMobileNetworkCode" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="malwareInd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="malwareReasonCode" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="mobileDeviceData" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="networkName" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="os" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="osVersion" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="phoneNumber" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="rootedJailBrokenReasonCode" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="screenResolution" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="simISOcountryCode" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="timeZone" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMTrxPartyDataType_V3">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="addressData" nillable="true" type="tns:IFMAddressType_V2"/>
+                    <xsd:element minOccurs="0" name="birthIncorpCity" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="birthIncorpCountryCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="birthIncorpDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="lastName" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="name" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="partyType" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="paymentsSchemePartyId" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMAccountReferenceType_V4">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="accountName" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="accountStatementGenerationDayOfMonth" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="accountType" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="addressData" nillable="true" type="tns:IFMAddressType_V2"/>
+                    <xsd:element minOccurs="0" name="contactReference" nillable="true" type="tns:IFMContactReferenceType_V1"/>
+                    <xsd:element minOccurs="0" name="holdingBranchKey" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="isEmployeeOwned" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="isPositivePay" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="isSweepAccount" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="numberOfRelatedParties" nillable="true" type="xsd:int"/>
+                    <xsd:element minOccurs="0" name="openDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="openingBranchKey" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="openingChannelCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="overdraftLimit" nillable="true" type="xsd:decimal"/>
+                    <xsd:element minOccurs="0" name="partyRelationReference" nillable="true" type="tns:IFMPartyRelationReferenceType_V1"/>
+                    <xsd:element minOccurs="0" name="primaryPartyKey" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="referenceUpdateDate" nillable="true" type="tns:IFMReferenceUpdateDatesType_V1"/>
+                    <xsd:element minOccurs="0" name="renewalDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="status" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="IFMPartyRelationReferenceType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="partyRelationType" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="startDate" nillable="true" type="xsd:dateTime"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMPartyReferenceType_V4">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="accountOwnershipReference" nillable="true" type="tns:IFMAccountOwnershipType_V1"/>
+                    <xsd:element minOccurs="0" name="addressData" nillable="true" type="tns:IFMAddressType_V2"/>
+                    <xsd:element minOccurs="0" name="birthIncorpDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="contactReference" nillable="true" type="tns:IFMContactReferenceType_V1"/>
+                    <xsd:element minOccurs="0" name="effectiveDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="industryCode" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="industryName" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="industrySectorCode" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="industrySectorName" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="isOurEmployee" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="lastName" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="name" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="onlineServiceJoinDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element minOccurs="0" name="partyType" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="referenceUpdateDates" nillable="true" type="tns:IFMReferenceUpdateDatesType_V1"/>
+                    <xsd:element minOccurs="0" name="taxId" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="IFMAccountOwnershipType_V1">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="bankingInd" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="creditCardInd" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="insuranceInd" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="investmentsInd" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="loanInd" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="longSavingsInd" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="mortgageInd" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="savingsInd" nillable="true" type="xsd:boolean"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+
+            <xsd:complexType name="EHResult">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="additionalData" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="message" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="returnCode" nillable="true" type="xsd:int"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="FF_WS_evaluateGeneric_V22_CustomOut_TupleType">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="actimizeAnalyticsScore" nillable="true" type="xsd:decimal"/>
+                    <xsd:element minOccurs="0" name="actimizeTransactionScore" nillable="true" type="xsd:decimal"/>
+                    <xsd:element minOccurs="0" name="actionResultsSet" nillable="true" type="tns:FF_WS_evaluateGeneric_V22_ActionResultsSet_SetType"/>
+                    <xsd:element minOccurs="0" name="customFieldsSet" nillable="true" type="tns:FF_WS_evaluateGeneric_V22_CustomFieldsSet_SetType"/>
+                    <xsd:element minOccurs="0" name="isAlertGenerated" nillable="true" type="xsd:boolean"/>
+                    <xsd:element minOccurs="0" name="modelScoreCd" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="operationKey" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="transactionKey" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="userAnalyticsScore" nillable="true" type="xsd:decimal"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="FF_WS_evaluateGeneric_V22_ActionResultsSet_SetType">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="actionResultsSet_InnerSet" nillable="true"
+                                 type="tns:ArrayOfFF_WS_evaluateGeneric_V22_ActionResultsSet_InnerSet_TupleType"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="ArrayOfFF_WS_evaluateGeneric_V22_ActionResultsSet_InnerSet_TupleType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="FF_WS_evaluateGeneric_V22_ActionResultsSet_InnerSet_TupleType"
+                                 nillable="true" type="tns:FF_WS_evaluateGeneric_V22_ActionResultsSet_InnerSet_TupleType"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="FF_WS_evaluateGeneric_V22_ActionResultsSet_InnerSet_TupleType">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="name" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="value" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="FF_WS_evaluateGeneric_V22_CustomFieldsSet_SetType">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="customFieldsSet_InnerSet" nillable="true"
+                                 type="tns:ArrayOfFF_WS_evaluateGeneric_V22_CustomFieldsSet_InnerSet_TupleType"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="ArrayOfFF_WS_evaluateGeneric_V22_CustomFieldsSet_InnerSet_TupleType">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" name="FF_WS_evaluateGeneric_V22_CustomFieldsSet_InnerSet_TupleType"
+                                 nillable="true" type="tns:FF_WS_evaluateGeneric_V22_CustomFieldsSet_InnerSet_TupleType"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="FF_WS_evaluateGeneric_V22_CustomFieldsSet_InnerSet_TupleType">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="name" nillable="true" type="xsd:string"/>
+                    <xsd:element minOccurs="0" name="value" nillable="true" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="FF_WS_evaluateGeneric_V22_Generic_TupleType">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="generic" nillable="true" type="tns:TF_WS_evaluateGeneric_V2_Generic_Type"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:schema>
+    </wsdl:types>
+    <wsdl:message name="FF_WS_evaluateGeneric_V22Request">
+        <wsdl:part name="generic" type="tns:FF_WS_evaluateGeneric_V22_Generic_TupleType"/>
+    </wsdl:message>
+
+    <wsdl:message name="FF_WS_evaluateGeneric_V22Response">
+        <wsdl:part name="FF_WS_evaluateGeneric_V22Return" type="tns:EHResult"/>
+        <wsdl:part name="customOut" type="tns:FF_WS_evaluateGeneric_V22_CustomOut_TupleType"/>
+    </wsdl:message>
+
+    <wsdl:portType name="EHProxy">
+        <wsdl:operation name="FF_WS_evaluateGeneric_V22" parameterOrder="generic customOut">
+            <wsdl:input name="FF_WS_evaluateGeneric_V22Request" message="tns:FF_WS_evaluateGeneric_V22Request"/>
+            <wsdl:output name="FF_WS_evaluateGeneric_V22Response" message="tns:FF_WS_evaluateGeneric_V22Response"/>
+        </wsdl:operation>
+    </wsdl:portType>
+
+    <wsdl:binding name="EventHandlerServiceHttpBinding" type="tns:EHProxy">
+        <wsdlsoap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <wsdl:operation name="FF_WS_evaluateGeneric_V22" soapAction="">
+            <wsdl:input name="FF_WS_evaluateGeneric_V22Request">
+                <wsdlsoap:body use="literal" namespace="http://eh.actimize.com"/>
+            </wsdl:input>
+            <wsdl:output name="FF_WS_evaluateGeneric_V22Response">
+                <wsdlsoap:body use="literal" namespace="http://eh.actimize.com"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+
+    <wsdl:service name="EventHandlerService">
+        <wsdl:port name="EventHandlerServiceHttpPort" binding="tns:EventHandlerServiceHttpBinding">
+            <wsdlsoap:address location="http://dev-ifmapop01:2347/eh/service/EventHandlerService"/>
+        </wsdl:port>
+    </wsdl:service>
+</wsdl:definitions>
